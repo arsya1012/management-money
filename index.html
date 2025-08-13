@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Keuangan Pribadi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="user-controls">
+                <h1>Manajemen Keuangan Pribadi</h1>
+                <div class="auth-section">
+                    <input type="email" id="userEmail" placeholder="Email">
+                    <button id="loginBtn">Login</button>
+                    <button id="registerBtn">Register</button>
+                </div>
+            </div>
+            <button id="darkModeToggle">Toggle Dark Mode</button>
+        </header>
+        <main>
+            <form id="transactionForm">
+                <input type="number" id="amount" placeholder="Jumlah Uang" required>
+                <input type="text" id="description" placeholder="Keterangan" required>
+                <select id="transactionType">
+                    <option value="income">Pemasukan</option>
+                    <option value="expense">Pengeluaran</option>
+                </select>
+                <select id="category">
+                    <option value="food">Makanan</option>
+                    <option value="transport">Transportasi</option>
+                    <option value="entertainment">Hiburan</option>
+                    <option value="salary">Gaji</option>
+                    <option value="freelance">Freelance</option>
+                    <option value="other">Lainnya</option>
+                </select>
+                <input type="number" id="budgetLimit" placeholder="Batas Pengeluaran (Rp)">
+                <button type="submit">Tambah Transaksi</button>
+            </form>
+            <div class="filter-controls">
+                <select id="viewBy">
+                    <option value="all">Semua Transaksi</option>
+                    <option value="today">Hari Ini</option>
+                    <option value="month">Bulan Ini</option>
+                </select>
+                <input type="month" id="monthFilter">
+            </div>
+            <div id="total">
+                <p>Total Pemasukan: <span id="totalIncome">0</span></p>
+                <p>Total Pengeluaran: <span id="totalExpense">0</span></p>
+                <p>Sisa Saldo: <span id="currentBalance">0</span></p>
+            </div>
+            <div class="chart-container">
+                <canvas id="financeChart"></canvas>
+            </div>
+            <table id="transactionTable">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                        <th>Jumlah</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionBody"></tbody>
+            </table>
+            <div class="action-buttons">
+                <button id="exportCSV">Ekspor ke CSV</button>
+                <button id="clearData">Hapus Semua Data</button>
+            </div>
+        </main>
+        <footer>
+            <p id="realtimeClock"></p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
